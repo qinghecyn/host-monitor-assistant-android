@@ -1,0 +1,5 @@
+// 主机监控小助手 beta2.4 —— 安卓独立分支（JNI 加载 Rust .so + 全屏 WebView）
+// 不再使用 Chaquopy / Python：后端是 rust/ 目录编出的 libxmm_android.so。
+plugins {
+    id 'com.android.application' version '8.7.3' apply false
+}

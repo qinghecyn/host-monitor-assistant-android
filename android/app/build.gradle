@@ -1,0 +1,71 @@
+// 安卓壳模块（beta1.4.1 / Rust 分支）
+// 后端由 ../rust 编成 libxmm_android.so，放进 src/main/jniLibs/arm64-v8a/。
+// 不再有 Chaquopy / Python / pip 依赖，也不再引用主 Rust 工程目录。
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.xiaozhushou.monitor'
+    // 本机已装 android-35 / android-36。API 37（Android 17）没有公开 SDK，
+    // 代码里用 Build.VERSION.SDK_INT 数值分支兼容，运行时行为已覆盖 13~17。
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.xiaozhushou.monitor'
+        minSdk 33                 // Android 13（API 33）
+        targetSdk 36              // Android 16；在 Android 17 上按兼容模式运行
+        versionCode 17            // 1.4.3 必须比 1.4.1 的 16 大，手机才能直接覆盖安装
+        versionName '1.4.3'
+        ndk { abiFilters 'arm64-v8a' }
+    }
+
+    signingConfigs {
+        release {
+            // Signing info lives in android/keystore.properties (git-ignored).
+            // Open-source builders: put your own monitor.keystore + keystore.properties here,
+            // or export XMM_STORE_PASSWORD / XMM_KEY_PASSWORD. Never commit either file.
+            def kp = new Properties()
+            def kpf = rootProject.file('keystore.properties')
+            if (kpf.exists()) kpf.withInputStream { kp.load(it) }
+            storeFile file('monitor.keystore')
+            storePassword kp.getProperty('storePassword', System.getenv('XMM_STORE_PASSWORD') ?: '')
+            keyAlias kp.getProperty('keyAlias', 'xmm')
+            keyPassword kp.getProperty('keyPassword', System.getenv('XMM_KEY_PASSWORD') ?: '')
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+        debug {
+            // debug 也用同一把签名，方便直接覆盖真机上的旧版做验证
+            signingConfig signingConfigs.release
+            applicationIdSuffix '.debug'
+        }
+    }
+
+    sourceSets {
+        main {
+            jniLibs.srcDirs = ['src/main/jniLibs']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    packagingOptions {
+        jniLibs {
+            // 未压缩的 .so 才能被 16KB 页对齐的设备直接 mmap
+            useLegacyPackaging = false
+        }
+    }
+}
+
+dependencies {
+    // 只用平台 API（WebView / WindowInsets / OnBackInvokedCallback），无需 AndroidX
+}

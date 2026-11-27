@@ -1,0 +1,37 @@
+# ---- Rust ----
+rust/target/
+**/target/
+
+# ---- Android 构建产物 ----
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/jniLibs/
+android/local.properties
+
+# ---- 签名（绝不入库）----
+*.keystore
+keystore.properties
+
+# ---- 运行数据（含密码/指纹/历史）----
+config.toml
+config.toml.bak
+known_hosts
+history.db
+history.db-shm
+history.db-wal
+server.log
+server.log.*
+dist/
+build/
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store
+
+# ---- 临时 ----
+*.tmp
+__pycache__/
