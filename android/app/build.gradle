@@ -15,8 +15,8 @@ android {
         applicationId 'com.xiaozhushou.monitor'
         minSdk 33                 // Android 13（API 33）
         targetSdk 36              // Android 16；在 Android 17 上按兼容模式运行
-        versionCode 17            // 1.4.3 必须比 1.4.1 的 16 大，手机才能直接覆盖安装
-        versionName '1.4.3'
+        versionCode 18            // 1.4.4 必须比 1.4.3 的 17 大，手机才能直接覆盖安装
+        versionName '1.4.4'
         ndk { abiFilters 'arm64-v8a' }
     }
 

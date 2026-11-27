@@ -1,4 +1,4 @@
-//! 主机监控小助手 beta1.4.3 —— 安卓端独立 Rust 后端。
+//! 主机监控小助手 beta1.4.4 —— 安卓端独立 Rust 后端。
 //!
 //! 这份源码是桌面版 `rs/xmm` 的**独立副本**，为 Android 13~17 改造过：
 //!   - 产物是 `libxmm_android.so`（cdylib），由 Java 壳经 JNI 在 App 进程内拉起；
@@ -26,7 +26,7 @@ pub mod store;
 pub mod ws;
 
 /// 版本号与桌面 / 独立服务保持一致（前端徽标、/api/ping、WS hello 都用它）
-pub const VERSION: &str = "beta1.4.3";
+pub const VERSION: &str = "beta1.4.4";
 /// 供 /api/ping 标识运行平台，方便排查"连到哪一端"
 pub const PLATFORM: &str = "android";
 

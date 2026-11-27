@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://github.com/qinghecyn/host-monitor-assistant"><img src="https://img.shields.io/badge/主线仓库-host--monitor--assistent-blue" alt="main repo"></a>
-  <img src="https://img.shields.io/badge/version-1.4.3-brightgreen" alt="version">
+  <img src="https://img.shields.io/badge/version-1.4.4-brightgreen" alt="version">
   <img src="https://img.shields.io/badge/platform-Android%2013%2B-lightgrey" alt="platform">
   <a href="https://github.com/qinghecyn/host-monitor-assistant/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-BSD%203--Clause-blue.svg" alt="BSD 3-Clause"></a>
 </p>
@@ -17,10 +17,10 @@
 - 后端源码是主线 `rs/xmm` 的**独立副本**（本仓库 `rust/`），为 Android 13~17 改造：
   静态资源用 rust-embed 内嵌进 .so、退出走 Java 桥、网络切换（Wi-Fi↔流量）秒级重连踢线。
 - HTTP / WebSocket / JSON 帧 / config.toml 与桌面版**完全一致**，`web/` 前端零改动，
-  两边功能已对齐（1.4.3：进程 Top / 连接概览 / 历史写时聚合 / UTF-8 与 TOML 修复）。
+  两边功能已对齐（1.4.4：进程 Top / 连接概览 / 历史写时聚合 / UTF-8 与 TOML 修复）。
 - 目录级隔离，不共用 path 依赖；同步上游改动时手工对照主线 `rs/xmm/src/`。
 
-## 功能一览（与桌面 1.4.3 对齐）
+## 功能一览（与桌面 1.4.4 对齐）
 
 - CPU / 内存 / 温度 / 风扇 / GPU / 磁盘 / 全部网卡 秒级曲线
 - **进程与连接**：进程总数 / 运行 / 僵尸、按 CPU% 的进程 Top 8、ESTAB/TIME_WAIT/监听/UDP 概览

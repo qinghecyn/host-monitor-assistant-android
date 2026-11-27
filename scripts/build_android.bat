@@ -1,14 +1,14 @@
 @echo off
 setlocal
 rem ============================================================
-rem  Host Monitor beta1.4.3 - Android (Rust/JNI) one-shot build
+rem  Host Monitor beta1.4.4 - Android (Rust/JNI) one-shot build
 rem
 rem  Prerequisites (already installed on this machine):
 rem    Rust stable + rustup target aarch64-linux-android
 rem    cargo-ndk, Android SDK (platform 36, build-tools 36), JDK 21
 rem    NDK 27.3.13750724  (r27+, needed for 16KB page alignment)
 rem
-rem  Output: dist\xiaozhushou-monitor-android-1.4.3.apk
+rem  Output: dist\xiaozhushou-monitor-android-1.4.4.apk
 rem
 rem  This is an INDEPENDENT branch: it never touches
 rem  D:\xiaozhushou_monitor_rust (desktop) or the Python/Chaquopy app.
@@ -38,11 +38,11 @@ cd ..
 
 echo [3/3] Copying APK into dist\ ...
 if not exist "dist" mkdir "dist"
-copy /Y "android\app\build\outputs\apk\release\app-release.apk" "dist\xiaozhushou-monitor-android-1.4.3.apk" >nul
+copy /Y "android\app\build\outputs\apk\release\app-release.apk" "dist\xiaozhushou-monitor-android-1.4.4.apk" >nul
 if errorlevel 1 goto :err
 echo.
-echo Done: dist\xiaozhushou-monitor-android-1.4.3.apk
-echo Check: aapt dump badging dist\xiaozhushou-monitor-android-1.4.3.apk
+echo Done: dist\xiaozhushou-monitor-android-1.4.4.apk
+echo Check: aapt dump badging dist\xiaozhushou-monitor-android-1.4.4.apk
 exit /b 0
 
 :err
